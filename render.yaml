@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-art-pulse
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init art-pulse
+      fi
+      go mod tidy
+      go build -o art-pulse .
+    startCommand: ./art-pulse
